@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --cream-50: #fcf9f4;
+  --cream-100: #faf6f0;
+  --cream-200: #f3ece1;
+  --cream-300: #e8daca;
+  --sand-400: #dfd3c3;
+  --caramel-500: #a46b3f;
+  --caramel-600: #8d5832;
+  --chestnut-700: #6b4e3d;
+  --mocha-800: #4a3428;
+  --espresso-900: #2b1d16;
+  --espresso-950: #1c120d;
+}
+
+@theme inline {
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-cream-300: var(--cream-300);
+  --color-sand-400: var(--sand-400);
+  --color-caramel-500: var(--caramel-500);
+  --color-caramel-600: var(--caramel-600);
+  --color-chestnut-700: var(--chestnut-700);
+  --color-mocha-800: var(--mocha-800);
+  --color-espresso-900: var(--espresso-900);
+  --color-espresso-950: var(--espresso-950);
+  --font-serif: var(--font-fraunces);
+  --font-sans: var(--font-plus-jakarta);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--cream-100);
+  color: var(--espresso-900);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: #a46b3f;
+  color: #fcf9f4;
+}
