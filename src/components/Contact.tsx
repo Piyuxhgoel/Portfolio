@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import { PORTFOLIO_PROFILE } from "@/data/portfolio";
 import {
   ArrowUpRightIcon,
@@ -11,6 +12,7 @@ import {
   LinkedInIcon,
   MailIcon,
 } from "./Icons";
+import { BlurText, Magnet, SpotlightCard } from "./ReactBits";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -72,7 +74,7 @@ export function Contact() {
               04 / Contact Me
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-cream-50 sm:text-4xl">
-              Let&apos;s build data-driven systems together.
+              <BlurText text="Let's build data-driven systems together." />
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-cream-300">
               Interested in collaborating on machine learning research, data
@@ -81,69 +83,87 @@ export function Contact() {
             </p>
 
             {/* Email Copy Card */}
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-mocha-800 bg-espresso-950/70 p-5">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-caramel-500/20 text-caramel-500">
-                  <MailIcon className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-cream-300">
-                    Direct Email
-                  </p>
-                  <a
-                    href={`mailto:${PORTFOLIO_PROFILE.email}`}
-                    className="font-medium text-cream-50 transition-colors hover:text-caramel-500"
-                  >
-                    {PORTFOLIO_PROFILE.email}
-                  </a>
+            <SpotlightCard
+              spotlightColor="rgba(234, 219, 192, 0.14)"
+              className="mt-8 rounded-2xl border border-mocha-800 bg-espresso-950/70 p-5 transition-colors hover:border-caramel-500/60"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-caramel-500/20 text-caramel-500 shadow-[0_3px_0_rgba(164,107,63,0.4)]">
+                    <MailIcon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-cream-300">
+                      Direct Email
+                    </p>
+                    <a
+                      href={`mailto:${PORTFOLIO_PROFILE.email}`}
+                      className="font-medium text-cream-50 transition-colors hover:text-caramel-500"
+                    >
+                      {PORTFOLIO_PROFILE.email}
+                    </a>
+                  </div>
                 </div>
+                <Magnet strength={0.2}>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 rounded-full border border-chestnut-700 bg-mocha-800/60 px-4 py-2 text-xs font-semibold text-cream-100 transition-colors hover:border-caramel-500 hover:bg-caramel-500 hover:text-cream-50"
+                  >
+                    {copied ? (
+                      <>
+                        <CheckIcon className="h-3.5 w-3.5" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <CopyIcon className="h-3.5 w-3.5" />
+                        <span>Copy Email</span>
+                      </>
+                    )}
+                  </button>
+                </Magnet>
               </div>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-full border border-chestnut-700 bg-mocha-800/60 px-4 py-2 text-xs font-semibold text-cream-100 transition-colors hover:border-caramel-500 hover:bg-caramel-500 hover:text-cream-50"
-              >
-                {copied ? (
-                  <>
-                    <CheckIcon className="h-3.5 w-3.5" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <CopyIcon className="h-3.5 w-3.5" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
-            </div>
+            </SpotlightCard>
 
             {/* Important Social Links */}
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {socialLinks.map((social) => (
-                <a
+                <SpotlightCard
                   key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl border border-mocha-800 bg-espresso-950/50 p-4 transition-all hover:-translate-y-0.5 hover:border-caramel-500 hover:bg-mocha-800/40"
+                  spotlightColor="rgba(164, 107, 63, 0.25)"
+                  className="rounded-2xl border border-mocha-800 bg-espresso-950/50 transition-all hover:border-caramel-500 hover:bg-mocha-800/40"
                 >
-                  <div className="flex items-center justify-between text-cream-200">
-                    {social.icon}
-                    <ArrowUpRightIcon className="h-4 w-4 text-cream-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-caramel-500" />
-                  </div>
-                  <div className="mt-4">
-                    <p className="font-serif text-lg font-semibold text-cream-50">
-                      {social.label}
-                    </p>
-                    <p className="text-xs text-cream-300">{social.handle}</p>
-                  </div>
-                </a>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-full flex-col justify-between p-4"
+                  >
+                    <div className="flex items-center justify-between text-cream-200">
+                      {social.icon}
+                      <ArrowUpRightIcon className="h-4 w-4 text-cream-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-caramel-500" />
+                    </div>
+                    <div className="mt-4">
+                      <p className="font-serif text-lg font-semibold text-cream-50">
+                        {social.label}
+                      </p>
+                      <p className="text-xs text-cream-300">{social.handle}</p>
+                    </div>
+                  </a>
+                </SpotlightCard>
               ))}
             </div>
           </div>
 
           {/* Right column: Cream contrast contact card */}
-          <div className="lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-6"
+          >
             <div className="rounded-2xl border border-sand-400/30 bg-cream-100 p-6 text-espresso-900 shadow-2xl sm:p-8">
               <h3 className="font-serif text-2xl font-semibold text-espresso-900">
                 Send a Quick Note
@@ -196,7 +216,7 @@ export function Contact() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Jane Doe"
-                      className="mt-1.5 w-full rounded-xl border border-sand-400 bg-cream-50 px-4 py-3 text-sm text-espresso-900 placeholder:text-chestnut-700/60 focus:border-caramel-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-sand-400 bg-cream-50 px-4 py-3 text-sm text-espresso-900 placeholder:text-chestnut-700/60 transition-colors focus:border-caramel-500 focus:outline-none"
                     />
                   </div>
 
@@ -214,7 +234,7 @@ export function Contact() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="jane@company.com"
-                      className="mt-1.5 w-full rounded-xl border border-sand-400 bg-cream-50 px-4 py-3 text-sm text-espresso-900 placeholder:text-chestnut-700/60 focus:border-caramel-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-sand-400 bg-cream-50 px-4 py-3 text-sm text-espresso-900 placeholder:text-chestnut-700/60 transition-colors focus:border-caramel-500 focus:outline-none"
                     />
                   </div>
 
@@ -232,20 +252,20 @@ export function Contact() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell me about your ML project or opportunity..."
-                      className="mt-1.5 w-full resize-none rounded-xl border border-sand-400 bg-cream-50 px-4 py-3 text-sm text-espresso-900 placeholder:text-chestnut-700/60 focus:border-caramel-500 focus:outline-none"
+                      className="mt-1.5 w-full resize-none rounded-xl border border-sand-400 bg-cream-50 px-4 py-3 text-sm text-espresso-900 placeholder:text-chestnut-700/60 transition-colors focus:border-caramel-500 focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-espresso-900 px-6 py-3.5 text-sm font-semibold text-cream-50 transition-all hover:bg-caramel-500"
+                    className="w-full rounded-full bg-espresso-900 px-6 py-3.5 text-sm font-semibold text-cream-50 shadow-[0_5px_0_#A46B3F] transition-all hover:-translate-y-0.5 hover:bg-caramel-500 hover:shadow-[0_6px_0_#2B1D16]"
                   >
                     Send Message
                   </button>
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

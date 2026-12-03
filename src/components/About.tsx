@@ -1,4 +1,9 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { ABOUT_HIGHLIGHTS, PORTFOLIO_PROFILE } from "@/data/portfolio";
+import { About3DBadge } from "./Icons";
+import { BlurText, SpotlightCard } from "./ReactBits";
 
 export function About() {
   return (
@@ -14,22 +19,34 @@ export function About() {
               01 / About Me
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-espresso-900 sm:text-4xl">
-              Grounded in statistics, focused on real-world generalization.
+              <BlurText text="Grounded in statistics, focused on real-world generalization." />
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-chestnut-700">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="mt-5 text-base leading-relaxed text-chestnut-700"
+            >
               I&apos;m {PORTFOLIO_PROFILE.name}, a machine learning and data
               science practitioner passionate about converting messy,
               high-dimensional datasets into clear visual insights and reliable
               predictive systems.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-chestnut-700">
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.18 }}
+              className="mt-4 text-base leading-relaxed text-chestnut-700"
+            >
               Whether modeling residential property valuations, uncovering what
               drives student academic outcomes, or training convolutional neural
               networks for image recognition, I emphasize clean data pipelines,
               transparent diagnostics, and reproducible code.
-            </p>
+            </motion.p>
 
-            <div className="mt-8 rounded-2xl border border-sand-400 bg-cream-50 p-5">
+            <SpotlightCard className="mt-8 rounded-2xl border border-sand-400 bg-cream-50 p-5 shadow-sm transition-colors hover:border-caramel-500/70">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-chestnut-700">
@@ -43,30 +60,33 @@ export function About() {
                   Python 3.x
                 </span>
               </div>
-            </div>
+            </SpotlightCard>
           </div>
 
-          {/* Right column: 3 Discipline Cards */}
+          {/* Right column: 3 Discipline Cards with 3D badges & Spotlight hover */}
           <div className="grid gap-4 lg:col-span-7">
-            {ABOUT_HIGHLIGHTS.map((item) => (
-              <div
+            {ABOUT_HIGHLIGHTS.map((item, idx) => (
+              <motion.div
                 key={item.number}
-                className="group rounded-2xl border border-sand-400 bg-cream-50 p-6 transition-all hover:border-caramel-500/60 hover:shadow-[0_12px_30px_-18px_rgba(43,29,22,0.25)]"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
               >
-                <div className="flex items-start gap-5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-espresso-900 font-mono text-sm font-semibold text-cream-50 transition-colors group-hover:bg-caramel-500">
-                    {item.number}
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold text-espresso-900">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-chestnut-700">
-                      {item.description}
-                    </p>
+                <SpotlightCard className="group rounded-2xl border border-sand-400 bg-cream-50 p-6 transition-all duration-300 hover:border-caramel-500/75 hover:shadow-[0_18px_38px_-20px_rgba(43,29,22,0.3)]">
+                  <div className="flex items-start gap-5">
+                    <About3DBadge number={item.number} />
+                    <div>
+                      <h3 className="font-serif text-xl font-semibold text-espresso-900 transition-colors group-hover:text-caramel-600">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-chestnut-700">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </div>
+                </SpotlightCard>
+              </motion.div>
             ))}
           </div>
         </div>

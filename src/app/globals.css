@@ -5,13 +5,14 @@
   --cream-100: #faf6f0;
   --cream-200: #f3ece1;
   --cream-300: #e8daca;
+  --cream-display: #eadbc0;
   --sand-400: #dfd3c3;
   --caramel-500: #a46b3f;
   --caramel-600: #8d5832;
   --chestnut-700: #6b4e3d;
   --mocha-800: #4a3428;
   --espresso-900: #2b1d16;
-  --espresso-950: #1c120d;
+  --espresso-950: #18110d;
 }
 
 @theme inline {
@@ -19,6 +20,7 @@
   --color-cream-100: var(--cream-100);
   --color-cream-200: var(--cream-200);
   --color-cream-300: var(--cream-300);
+  --color-cream-display: var(--cream-display);
   --color-sand-400: var(--sand-400);
   --color-caramel-500: var(--caramel-500);
   --color-caramel-600: var(--caramel-600);
@@ -26,6 +28,7 @@
   --color-mocha-800: var(--mocha-800);
   --color-espresso-900: var(--espresso-900);
   --color-espresso-950: var(--espresso-950);
+  --font-display: var(--font-anton);
   --font-serif: var(--font-fraunces);
   --font-sans: var(--font-plus-jakarta);
   --font-mono: var(--font-jetbrains);
@@ -33,7 +36,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -45,4 +48,15 @@ body {
 ::selection {
   background-color: #a46b3f;
   color: #fcf9f4;
+}
+
+.portfolio-stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(234, 219, 192, 0.92);
+}
+
+@media (min-width: 768px) {
+  .portfolio-stroke-text {
+    -webkit-text-stroke: 2px rgba(234, 219, 192, 0.92);
+  }
 }

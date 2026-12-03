@@ -1,6 +1,17 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Anton,
+  Fraunces,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+});
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -21,16 +32,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Machine Learning & Data Science Engineer",
+  title: "PIYUXH GOEL | ML & Data Science Portfolio",
   description:
-    "Personal portfolio showcasing Python, Machine Learning, and Deep Learning projects including House Price Prediction, Student Performance Analysis, and CNN Image Classification.",
+    "Personal portfolio of Piyuxh Goel — Machine Learning & Data Science Engineer specializing in Python, NumPy, Pandas, Matplotlib, Seaborn, ML, and Deep Learning.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${anton.variable} ${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream-100 text-espresso-900">
         {children}

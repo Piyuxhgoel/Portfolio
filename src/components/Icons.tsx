@@ -138,23 +138,19 @@ export function ProjectVisual({
         aria-label="Regression scatter plot and trend line illustration"
       >
         <rect width="400" height="210" fill="#F3ECE1" />
-        {/* Subtle grid */}
         <g stroke="#DFD3C3" strokeWidth="1" strokeDasharray="3 3">
           <line x1="48" y1="36" x2="368" y2="36" />
           <line x1="48" y1="80" x2="368" y2="80" />
           <line x1="48" y1="124" x2="368" y2="124" />
           <line x1="48" y1="168" x2="368" y2="168" />
         </g>
-        {/* Axes */}
         <line x1="48" y1="28" x2="48" y2="176" stroke="#6B4E3D" strokeWidth="1.5" />
         <line x1="48" y1="176" x2="372" y2="176" stroke="#6B4E3D" strokeWidth="1.5" />
-        {/* Confidence band */}
         <polygon
           points="56,162 360,44 360,64 56,170"
           fill="#A46B3F"
-          fillOpacity="0.14"
+          fillOpacity="0.16"
         />
-        {/* Regression Line */}
         <line
           x1="56"
           y1="166"
@@ -164,7 +160,6 @@ export function ProjectVisual({
           strokeWidth="2.5"
           strokeLinecap="round"
         />
-        {/* Data Points */}
         {[
           [72, 156],
           [88, 160],
@@ -193,7 +188,6 @@ export function ProjectVisual({
             strokeWidth="1.5"
           />
         ))}
-        {/* Label chip */}
         <rect x="248" y="18" width="124" height="24" rx="12" fill="#2B1D16" />
         <text
           x="310"
@@ -298,37 +292,29 @@ export function ProjectVisual({
       >
         CNN ARCHITECTURE · CONV2D → POOL → DENSE
       </text>
-      {/* Layer blocks */}
       <g>
         <rect x="24" y="48" width="44" height="72" rx="6" fill="#FAF6F0" />
         <rect x="30" y="56" width="32" height="32" rx="3" fill="#A46B3F" fillOpacity="0.35" />
         <text x="46" y="108" textAnchor="middle" fill="#2B1D16" fontSize="9" fontFamily="monospace">
           Input
         </text>
-
         <line x1="72" y1="84" x2="88" y2="84" stroke="#A46B3F" strokeWidth="1.5" />
-
         <rect x="92" y="54" width="38" height="60" rx="6" fill="#E8DACA" />
         <rect x="98" y="60" width="38" height="60" rx="6" fill="#DFD3C3" />
         <text x="117" y="94" textAnchor="middle" fill="#2B1D16" fontSize="9" fontFamily="monospace">
           Conv×2
         </text>
-
         <line x1="140" y1="84" x2="156" y2="84" stroke="#A46B3F" strokeWidth="1.5" />
-
         <rect x="160" y="62" width="36" height="44" rx="6" fill="#A46B3F" />
         <text x="178" y="88" textAnchor="middle" fill="#FAF6F0" fontSize="9" fontFamily="monospace">
           Pool
         </text>
-
         <line x1="200" y1="84" x2="216" y2="84" stroke="#A46B3F" strokeWidth="1.5" />
-
         <rect x="220" y="68" width="40" height="32" rx="6" fill="#6B4E3D" />
         <text x="240" y="88" textAnchor="middle" fill="#FAF6F0" fontSize="9" fontFamily="monospace">
           Dense
         </text>
       </g>
-      {/* Mini accuracy curve on right */}
       <rect x="274" y="46" width="104" height="76" rx="8" fill="#1C120D" stroke="#6B4E3D" />
       <path
         d="M284 110 C 302 106, 316 74, 336 66 C 350 61, 360 58, 370 57"
@@ -340,7 +326,6 @@ export function ProjectVisual({
       <text x="284" y="116" fill="#A46B3F" fontSize="8.5" fontFamily="monospace">
         Val Acc: 94.8%
       </text>
-      {/* Bottom footer bar */}
       <rect x="24" y="142" width="354" height="44" rx="8" fill="#4A3428" fillOpacity="0.65" />
       <text x="40" y="162" fill="#FAF6F0" fontSize="10.5" fontFamily="monospace">
         Augmentation: Flip · Rotation · Normalize
@@ -352,67 +337,177 @@ export function ProjectVisual({
   );
 }
 
-export function StackBadgeIcon({ id }: { id: string }) {
+/**
+ * Dimensional 3D-styled SVG icons crafted in Cream, Caramel & Espresso tones
+ */
+export function Stack3DIcon({
+  id,
+  className = "h-14 w-14",
+}: {
+  id: string;
+  className?: string;
+}) {
   switch (id) {
     case "python":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
-          <path d="M12 3c-3 0-4 1.3-4 3v2h4v1H6.5C4.6 9 3 10.4 3 12.5S4.6 16 6.5 16H8v-2c0-1.7 1.3-3 3-3h4c1.1 0 2-.9 2-2V6c0-1.7-1.5-3-5-3Z" />
-          <path d="M12 21c3 0 4-1.3 4-3v-2h-4v-1h5.5c1.9 0 3.5-1.4 3.5-3.5S19.4 8 17.5 8H16v2c0 1.7-1.3 3-3 3H9c-1.1 0-2 .9-2 2v3c0 1.7 1.5 3 5 3Z" />
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <defs>
+            <linearGradient id="pyTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#4B3429" />
+              <stop offset="100%" stopColor="#1E140F" />
+            </linearGradient>
+            <linearGradient id="pyBot" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#D79964" />
+              <stop offset="100%" stopColor="#8D5832" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="57" rx="18" ry="3.5" fill="#2B1D16" fillOpacity="0.18" />
+          {/* Top Snake */}
+          <path
+            d="M31.5 8C20.5 8 21.2 12.8 21.2 12.8L21.3 18H31.8V19.6H16.8C16.8 19.6 10 18.8 10 29.8C10 40.8 15.9 40.4 15.9 40.4H19.6V35.2C19.6 35.2 19.4 29.3 25.4 29.3H36.1C36.1 29.3 41.8 29.4 41.8 23.8V14C41.8 14 42.6 8 31.5 8Z"
+            fill="url(#pyTop)"
+          />
+          <circle cx="26.2" cy="13.4" r="1.9" fill="#FAF6F0" />
+          {/* Bottom Snake */}
+          <path
+            d="M32.5 54C43.5 54 42.8 49.2 42.8 49.2L42.7 44H32.2V42.4H47.2C47.2 42.4 54 43.2 54 32.2C54 21.2 48.1 21.6 48.1 21.6H44.4V26.8C44.4 26.8 44.6 32.7 38.6 32.7H27.9C27.9 32.7 22.2 32.6 22.2 38.2V48C22.2 48 21.4 54 32.5 54Z"
+            fill="url(#pyBot)"
+          />
+          <circle cx="37.8" cy="48.6" r="1.9" fill="#FAF6F0" />
         </svg>
       );
+
     case "numpy":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
-          <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" />
-          <path d="m3 7 9 5 9-5" />
-          <path d="M12 22V12" />
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <defs>
+            <linearGradient id="npTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FAF6F0" />
+              <stop offset="100%" stopColor="#DFD3C3" />
+            </linearGradient>
+            <linearGradient id="npLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#C88753" />
+              <stop offset="100%" stopColor="#8D5832" />
+            </linearGradient>
+            <linearGradient id="npRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#4A3428" />
+              <stop offset="100%" stopColor="#1E140F" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#2B1D16" fillOpacity="0.18" />
+          {/* 3D Isometric Cube */}
+          <polygon points="32,8 53,20 32,32 11,20" fill="url(#npTop)" stroke="#6B4E3D" strokeWidth="1.2" />
+          <polygon points="11,20 32,32 32,54 11,42" fill="url(#npLeft)" />
+          <polygon points="53,20 32,32 32,54 53,42" fill="url(#npRight)" />
+          {/* Isometric grid lines + N */}
+          <path d="M21.5 14L42.5 26M42.5 14L21.5 26" stroke="#6B4E3D" strokeWidth="1.1" strokeOpacity="0.45" />
+          <path d="M16 40V27L27 45V32" fill="none" stroke="#FAF6F0" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M38 35L47 30M38 42L47 37" stroke="#EADBC0" strokeWidth="2" strokeLinecap="round" />
         </svg>
       );
+
     case "pandas":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
-          <rect x="4" y="4" width="16" height="16" rx="2" />
-          <path d="M4 10h16" />
-          <path d="M10 4v16" />
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <ellipse cx="32" cy="57" rx="17" ry="3.2" fill="#2B1D16" fillOpacity="0.18" />
+          {/* 3D DataFrame Pillars */}
+          <rect x="17" y="13" width="7" height="17" rx="2" fill="#2B1D16" />
+          <rect x="17" y="34" width="7" height="17" rx="2" fill="#2B1D16" />
+          <rect x="17" y="30" width="7" height="4" rx="1" fill="#D79964" />
+
+          <rect x="28.5" y="9" width="7" height="44" rx="2" fill="#4A3428" />
+          <rect x="28.5" y="18" width="7" height="6" rx="1" fill="#FAF6F0" />
+
+          <rect x="40" y="12" width="7" height="17" rx="2" fill="#8D5832" />
+          <rect x="40" y="33" width="7" height="17" rx="2" fill="#8D5832" />
+          <rect x="40" y="29" width="7" height="4" rx="1" fill="#2B1D16" />
         </svg>
       );
+
     case "matplotlib":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
-          <path d="M3 3v18h18" />
-          <path d="m7 15 4-4 3 3 5-6" />
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <defs>
+            <radialGradient id="mplBg" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FAF6F0" />
+              <stop offset="100%" stopColor="#DFD3C3" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#2B1D16" fillOpacity="0.18" />
+          {/* 3D Radar / Polar Disc */}
+          <circle cx="32" cy="31" r="22" fill="#2B1D16" />
+          <circle cx="32" cy="29" r="21" fill="url(#mplBg)" stroke="#6B4E3D" strokeWidth="1.4" />
+          <circle cx="32" cy="29" r="14" fill="none" stroke="#6B4E3D" strokeOpacity="0.35" strokeDasharray="2 2" />
+          <circle cx="32" cy="29" r="7" fill="none" stroke="#6B4E3D" strokeOpacity="0.35" />
+          <path d="M32 29L32 10A19 19 0 0 1 49 21Z" fill="#A46B3F" fillOpacity="0.88" />
+          <path d="M32 29L49 21A19 19 0 0 1 40 46Z" fill="#2B1D16" fillOpacity="0.86" />
+          <path d="M32 29L18 40A19 19 0 0 1 20 14Z" fill="#6B4E3D" fillOpacity="0.72" />
+          <circle cx="32" cy="29" r="3" fill="#FAF6F0" stroke="#2B1D16" strokeWidth="1.5" />
         </svg>
       );
+
     case "seaborn":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M7 15c2-5 4-5 5-1s3 4 5-3" />
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <defs>
+            <linearGradient id="sbWave1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#C88753" />
+              <stop offset="100%" stopColor="#8D5832" />
+            </linearGradient>
+            <linearGradient id="sbWave2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#4A3428" />
+              <stop offset="100%" stopColor="#1E140F" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#2B1D16" fillOpacity="0.18" />
+          {/* 3D Layered KDE / Ridge Distribution Sphere */}
+          <circle cx="32" cy="31" r="22" fill="#2B1D16" />
+          <circle cx="32" cy="29" r="21" fill="#F3ECE1" stroke="#6B4E3D" strokeWidth="1.4" />
+          <path
+            d="M12 31C17 20 22 18 27 26C32 34 38 15 44 21C48 25 50 28 52 31L52 40C45 47 38 49 32 49C23 49 16 44 12 36Z"
+            fill="url(#sbWave1)"
+          />
+          <path
+            d="M13 36C19 29 25 29 31 35C37 41 44 29 51 34C48 44 40 49 32 49C23 49 16 44 13 36Z"
+            fill="url(#sbWave2)"
+          />
         </svg>
       );
+
     case "machine-learning":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
-          <circle cx="6" cy="6" r="2.5" />
-          <circle cx="18" cy="6" r="2.5" />
-          <circle cx="12" cy="18" r="2.5" />
-          <path d="M8 7.5 11 16" />
-          <path d="M16 7.5 13 16" />
-          <path d="M8.5 6h7" />
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#2B1D16" fillOpacity="0.18" />
+          {/* 3D Isometric Decision / ML Graph Tile */}
+          <rect x="11" y="13" width="42" height="40" rx="11" fill="#2B1D16" />
+          <rect x="11" y="9" width="42" height="40" rx="11" fill="#3A271E" stroke="#A46B3F" strokeWidth="1.3" />
+          <path d="M21 20L32 36L43 20M21 20H43" stroke="#EADBC0" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="21" cy="20" r="4.5" fill="#D79964" stroke="#FAF6F0" strokeWidth="1.4" />
+          <circle cx="43" cy="20" r="4.5" fill="#D79964" stroke="#FAF6F0" strokeWidth="1.4" />
+          <circle cx="32" cy="36" r="5" fill="#FAF6F0" stroke="#A46B3F" strokeWidth="2" />
         </svg>
       );
+
     default:
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
-          <circle cx="5" cy="7" r="2" />
-          <circle cx="5" cy="17" r="2" />
-          <circle cx="12" cy="5" r="2" />
-          <circle cx="12" cy="12" r="2" />
-          <circle cx="12" cy="19" r="2" />
-          <circle cx="19" cy="12" r="2" />
-          <path d="M7 7h3M7 17h3M7 7l3 5M7 17l3-5M14 5l3 7M14 12h3M14 19l3-7" />
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <ellipse cx="32" cy="57" rx="19" ry="3.5" fill="#2B1D16" fillOpacity="0.18" />
+          {/* 3D Stacked Neural Layers */}
+          <polygon points="32,33 52,42 32,51 12,42" fill="#2B1D16" />
+          <polygon points="32,24 52,33 32,42 12,33" fill="#8D5832" stroke="#FAF6F0" strokeWidth="1" />
+          <polygon points="32,14 52,23 32,32 12,23" fill="#FAF6F0" stroke="#6B4E3D" strokeWidth="1.2" />
+          <circle cx="32" cy="23" r="3" fill="#A46B3F" />
+          <circle cx="23" cy="23" r="2" fill="#2B1D16" />
+          <circle cx="41" cy="23" r="2" fill="#2B1D16" />
         </svg>
       );
   }
+}
+
+export function About3DBadge({ number }: { number: string }) {
+  return (
+    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mocha-800 to-espresso-950 font-mono text-sm font-semibold text-cream-display shadow-[0_6px_0_#A46B3F,0_12px_20px_-6px_rgba(43,29,22,0.45)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_8px_0_#A46B3F,0_16px_26px_-6px_rgba(43,29,22,0.5)]">
+      {number}
+    </div>
+  );
 }

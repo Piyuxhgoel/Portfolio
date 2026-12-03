@@ -1,191 +1,206 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
 import { PORTFOLIO_PROFILE } from "@/data/portfolio";
-import {
-  ArrowUpRightIcon,
-  GitHubIcon,
-  LinkedInIcon,
-  MailIcon,
-} from "./Icons";
+import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { FloatingElement, Magnet } from "./ReactBits";
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-sand-400/70 bg-cream-100 py-16 sm:py-24"
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-espresso-950 pt-20 text-cream-display"
     >
-      {/* Subtle warm editorial grid & radial glow */}
+      {/* Subtle warm roasted-espresso ambient radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage:
-            "radial-gradient(circle at 80% 20%, rgba(164, 107, 63, 0.16), transparent 48%), linear-gradient(to right, rgba(107, 78, 61, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(107, 78, 61, 0.06) 1px, transparent 1px)",
-          backgroundSize: "100% 100%, 48px 48px, 48px 48px",
+          background:
+            "radial-gradient(circle at 50% 42%, rgba(92, 63, 46, 0.45) 0%, rgba(24, 17, 13, 0.98) 72%)",
         }}
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
-        {/* Left: Editorial copy */}
-        <div className="lg:col-span-7">
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-sand-400 bg-cream-200/90 px-4 py-1.5 text-xs font-medium text-mocha-800">
-            <span className="h-2 w-2 rounded-full bg-caramel-500" />
-            <span>{PORTFOLIO_PROFILE.availability}</span>
-          </div>
+      {/* Soft ambient levitation shadow beneath floating typography */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: [0.35, 0.55, 0.35], scale: [0.95, 1.04, 0.95] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute left-1/2 top-[48%] h-44 w-[72vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-caramel-500/20 blur-3xl"
+      />
 
-          <h1 className="font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-espresso-900 sm:text-5xl lg:text-[3.4rem]">
-            {PORTFOLIO_PROFILE.headline}
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-chestnut-700 sm:text-lg">
-            {PORTFOLIO_PROFILE.heroSummary}
+      {/* Top Corner Metadata Row */}
+      <div className="relative z-40 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-6 sm:pt-8">
+        <motion.div
+          initial={{ opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <p className="text-xs font-medium tracking-wide text-cream-display/90 sm:text-sm">
+            {PORTFOLIO_PROFILE.role}
           </p>
+        </motion.div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-espresso-900 px-6 py-3 text-sm font-semibold text-cream-50 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-caramel-500"
-            >
-              <span>Explore Projects</span>
-              <ArrowUpRightIcon className="h-4 w-4" />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-chestnut-700/40 bg-cream-50 px-6 py-3 text-sm font-semibold text-espresso-900 transition-all hover:border-espresso-900 hover:bg-cream-200"
-            >
-              <MailIcon className="h-4 w-4 text-caramel-500" />
-              <span>Contact Me</span>
-            </a>
-          </div>
-
-          {/* Important Quick Links */}
-          <div className="mt-10 flex flex-wrap items-center gap-5 border-t border-sand-400/80 pt-6 text-sm text-mocha-800">
-            <span className="font-mono text-xs uppercase tracking-wider text-chestnut-700">
-              Connect:
+        <Magnet strength={0.22}>
+          <motion.a
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            href="#projects"
+            aria-label="Jump to projects"
+            className="group inline-flex items-center gap-3 text-cream-display/85 transition-colors hover:text-caramel-500"
+          >
+            <span className="hidden font-mono text-[11px] uppercase tracking-widest sm:inline">
+              Selected Work
             </span>
+            <svg
+              viewBox="0 0 88 18"
+              fill="none"
+              className="h-4 w-16 transition-transform duration-300 group-hover:translate-x-2 sm:w-20"
+              aria-hidden="true"
+            >
+              <line
+                x1="2"
+                y1="9"
+                x2="84"
+                y2="9"
+                stroke="currentColor"
+                strokeWidth="1.25"
+              />
+              <path
+                d="M77 3L84.5 9L77 15"
+                stroke="currentColor"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </motion.a>
+        </Magnet>
+      </div>
+
+      {/* Centerpiece: Floating-in-Air PIYUXH GOEL Typography + Portrait + Outlined Stroke Overlay */}
+      <div className="relative mx-auto flex w-full max-w-6xl flex-1 items-end justify-center px-4 pt-4 sm:px-6">
+        <div className="relative flex w-full items-center justify-center pb-14 sm:pb-16 md:pb-20">
+          {/* Layer 1 (Back): Solid Cream Floating PIYUXH GOEL Display Typography */}
+          <FloatingElement
+            amplitude={11}
+            duration={5.2}
+            className="pointer-events-none relative z-10 w-full select-none"
+          >
+            <motion.h1
+              initial={{ opacity: 0, y: 26, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="whitespace-nowrap text-center font-display uppercase leading-[0.86] tracking-[-0.01em] text-cream-display drop-shadow-[0_24px_38px_rgba(0,0,0,0.65)]"
+              style={{
+                fontSize: "clamp(3rem, 13.8vw, 11.5rem)",
+              }}
+            >
+              {PORTFOLIO_PROFILE.fullName}
+            </motion.h1>
+          </FloatingElement>
+
+          {/* Layer 2 (Middle): Portrait Cutout */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 items-end justify-center"
+          >
+            <Image
+              src="/images/piyush-cutout.png"
+              alt="Portrait of Piyuxh Goel"
+              width={736}
+              height={736}
+              priority
+              className="h-[340px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_40px_rgba(0,0,0,0.75)] sm:h-[430px] md:h-[500px] lg:h-[545px]"
+            />
+          </motion.div>
+
+          {/* Layer 3 (Front): Outlined Cream Floating PIYUXH GOEL Stroke Overlapping Portrait */}
+          <FloatingElement
+            amplitude={11}
+            duration={5.2}
+            className="pointer-events-none absolute inset-x-0 z-30 select-none"
+          >
+            <motion.span
+              aria-hidden="true"
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="portfolio-stroke-text block whitespace-nowrap text-center font-display uppercase leading-[0.86] tracking-[-0.01em]"
+              style={{
+                fontSize: "clamp(3rem, 13.8vw, 11.5rem)",
+              }}
+            >
+              {PORTFOLIO_PROFILE.fullName}
+            </motion.span>
+          </FloatingElement>
+        </div>
+      </div>
+
+      {/* Bottom vignette + Corner Identity Row */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-32 bg-gradient-to-t from-espresso-950 via-espresso-950/85 to-transparent"
+      />
+
+      <div className="relative z-40 mx-auto flex w-full max-w-6xl flex-wrap items-end justify-between gap-4 px-6 pb-8 sm:pb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.25 }}
+        >
+          <p className="font-serif text-xl font-semibold tracking-wide text-cream-display sm:text-2xl">
+            {PORTFOLIO_PROFILE.fullName}
+          </p>
+          <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.18em] text-cream-300">
+            Python · NumPy · Pandas · ML · Deep Learning
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex flex-wrap items-center gap-4"
+        >
+          <Magnet strength={0.22}>
             <a
               href={PORTFOLIO_PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-medium text-espresso-900 transition-colors hover:text-caramel-500"
+              aria-label="GitHub profile"
+              className="inline-flex items-center gap-1.5 rounded-full border border-cream-display/25 bg-espresso-900/85 px-4 py-1.5 text-xs font-medium text-cream-display transition-all duration-200 hover:-translate-y-0.5 hover:border-caramel-500 hover:bg-caramel-500 hover:text-cream-50 hover:shadow-[0_8px_20px_rgba(164,107,63,0.35)]"
             >
-              <GitHubIcon className="h-4 w-4" />
+              <GitHubIcon className="h-3.5 w-3.5" />
               <span>GitHub</span>
             </a>
+          </Magnet>
+
+          <Magnet strength={0.22}>
             <a
               href={PORTFOLIO_PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-medium text-espresso-900 transition-colors hover:text-caramel-500"
+              aria-label="LinkedIn profile"
+              className="inline-flex items-center gap-1.5 rounded-full border border-cream-display/25 bg-espresso-900/85 px-4 py-1.5 text-xs font-medium text-cream-display transition-all duration-200 hover:-translate-y-0.5 hover:border-caramel-500 hover:bg-caramel-500 hover:text-cream-50 hover:shadow-[0_8px_20px_rgba(164,107,63,0.35)]"
             >
-              <LinkedInIcon className="h-4 w-4" />
+              <LinkedInIcon className="h-3.5 w-3.5" />
               <span>LinkedIn</span>
             </a>
-            <a
-              href={`mailto:${PORTFOLIO_PROFILE.email}`}
-              className="inline-flex items-center gap-2 font-medium text-espresso-900 transition-colors hover:text-caramel-500"
-            >
-              <MailIcon className="h-4 w-4" />
-              <span>{PORTFOLIO_PROFILE.email}</span>
-            </a>
-          </div>
-        </div>
+          </Magnet>
 
-        {/* Right: Cream & Brown ML Notebook / Model Card */}
-        <div className="lg:col-span-5">
-          <div className="rounded-2xl border border-sand-400 bg-cream-50 p-6 shadow-[0_20px_50px_-24px_rgba(43,29,22,0.28)]">
-            <div className="flex items-center justify-between border-b border-sand-400/80 pb-4">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-espresso-900" />
-                <span className="h-2.5 w-2.5 rounded-full bg-caramel-500" />
-                <span className="h-2.5 w-2.5 rounded-full bg-sand-400" />
-              </div>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-chestnut-700">
-                experiment_summary.ipynb
-              </span>
-            </div>
-
-            {/* Mini loss & accuracy visual */}
-            <div className="mt-5 rounded-xl bg-espresso-900 p-4 text-cream-100">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-mono text-cream-300">
-                  Validation Convergence
-                </span>
-                <span className="rounded-full bg-caramel-500/25 px-2.5 py-0.5 font-mono text-[11px] text-cream-50">
-                  CNN · 94.8% acc
-                </span>
-              </div>
-
-              <svg
-                viewBox="0 0 320 115"
-                className="mt-3 h-28 w-full"
-                aria-label="Training loss decreasing and accuracy increasing curve"
-              >
-                <g stroke="#4A3428" strokeWidth="1" strokeDasharray="3 3">
-                  <line x1="16" y1="22" x2="304" y2="22" />
-                  <line x1="16" y1="56" x2="304" y2="56" />
-                  <line x1="16" y1="90" x2="304" y2="90" />
-                </g>
-                {/* Accuracy curve (cream) */}
-                <path
-                  d="M20 88 C 70 84, 110 48, 165 36 C 215 26, 260 22, 300 20"
-                  fill="none"
-                  stroke="#FAF6F0"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                {/* Loss curve (caramel) */}
-                <path
-                  d="M20 24 C 68 30, 112 64, 165 77 C 215 86, 260 89, 300 91"
-                  fill="none"
-                  stroke="#A46B3F"
-                  strokeWidth="2.2"
-                  strokeDasharray="5 4"
-                  strokeLinecap="round"
-                />
-                <circle cx="300" cy="20" r="4" fill="#FAF6F0" />
-                <circle cx="300" cy="91" r="3.5" fill="#A46B3F" />
-              </svg>
-
-              <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-cream-300">
-                <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-1.5 w-3 rounded bg-cream-100" />
-                  Val Accuracy
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-1.5 w-3 rounded bg-caramel-500" />
-                  Training Loss
-                </span>
-              </div>
-            </div>
-
-            {/* Key Stack & Project Metrics */}
-            <div className="mt-4 grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-sand-400/80 bg-cream-200/70 p-3">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-chestnut-700">
-                  House Price
-                </p>
-                <p className="mt-1 font-serif text-xl font-semibold text-espresso-900">
-                  0.91 R²
-                </p>
-              </div>
-              <div className="rounded-xl border border-sand-400/80 bg-cream-200/70 p-3">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-chestnut-700">
-                  Student ML
-                </p>
-                <p className="mt-1 font-serif text-xl font-semibold text-espresso-900">
-                  93.4%
-                </p>
-              </div>
-              <div className="rounded-xl border border-sand-400/80 bg-cream-200/70 p-3">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-chestnut-700">
-                  Core Stack
-                </p>
-                <p className="mt-1 font-serif text-xl font-semibold text-espresso-900">
-                  Python
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+          <a
+            href="#about"
+            className="hidden font-mono text-xs tracking-wide text-cream-display/85 transition-colors hover:text-caramel-500 sm:inline-flex sm:items-center sm:gap-1.5"
+          >
+            <span>{PORTFOLIO_PROFILE.siteLabel}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </motion.div>
       </div>
     </section>
   );
