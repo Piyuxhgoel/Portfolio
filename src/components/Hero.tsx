@@ -110,7 +110,7 @@ export function Hero() {
             className="pointer-events-none absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 items-end justify-center"
           >
             <Image
-              src="/images/new.png"
+              src="/images/new_12.png"
               alt="Portrait of Piyuxh Goel"
               width={960}
               height={1280}
