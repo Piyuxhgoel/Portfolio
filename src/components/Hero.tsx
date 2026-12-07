@@ -110,11 +110,11 @@ export function Hero() {
             className="pointer-events-none absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 items-end justify-center"
           >
             <Image
-              src="/images/piyush-cutout.png"
+              src="/images/new.png"
               alt="Portrait of Piyuxh Goel"
-              width={736}
-              height={736}
-              priority
+              width={960}
+              height={1280}
+              preload
               className="h-[340px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_40px_rgba(0,0,0,0.75)] sm:h-[430px] md:h-[500px] lg:h-[545px]"
             />
           </motion.div>
